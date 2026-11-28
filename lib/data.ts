@@ -37,7 +37,7 @@ export const nav = [
   { label: "Projects", href: "/projects" },
   { label: "Stack", href: "/stack" },
   { label: "Journey", href: "/journey" },
-  { label: "Contact", href: "/#contact" },
+  // { label: "Contact", href: "/#contact" }, // hidden with the Contact section in app/page.tsx
 ]
 
 // Languages & frameworks I build with.

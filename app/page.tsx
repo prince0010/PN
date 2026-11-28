@@ -188,7 +188,8 @@ export default function Home() {
   return (
     <>
       <Overview />
-      <Contact />
+      {/* hidden for now; restore with the Contact nav entry in lib/data.ts */}
+      {/* <Contact /> */}
     </>
   )
 }
