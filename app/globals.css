@@ -1,26 +1,192 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+  --font-heading: var(--font-body), sans-serif;
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-orbit: orbit 24s linear infinite;
+  --animate-shake: shake 0.5s ease-in-out both;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Navy ink on warm cream paper, one deep-blue signal. */
+:root {
+  --background: #f4f4ed;
+  --foreground: #0f1b33;
+  --card: #ffffff;
+  --card-foreground: #0f1b33;
+  --popover: #ffffff;
+  --popover-foreground: #0f1b33;
+  --primary: #13254a;
+  --primary-foreground: #f4f4ed;
+  --secondary: #e9e9e1;
+  --secondary-foreground: #0f1b33;
+  --muted: #e9e9e1;
+  --muted-foreground: #5b6782;
+  --accent: #e9e9e1;
+  --accent-foreground: #0f1b33;
+  --signal: #0059b3;
+  --signal-foreground: #ffffff;
+  --destructive: #d9443f;
+  --border: rgb(15 27 51 / 0.12);
+  --input: rgb(15 27 51 / 0.16);
+  --ring: #0059b3;
+  --grid: transparent;
+  --radius: 0.75rem;
+  /* VS Code "Light+" syntax colours for the cursor trail */
+  --tok-keyword: #0000ff;
+  --tok-control: #af00db;
+  --tok-function: #795e26;
+  --tok-variable: #001080;
+  --tok-string: #a31515;
+  --tok-number: #098658;
+  --tok-type: #267f99;
+  --tok-punct: #3b3b3b;
+}
+
+.dark {
+  --background: #12100e;
+  --foreground: #e6ecf7;
+  --card: #1b1916;
+  --card-foreground: #e6ecf7;
+  --popover: #1b1916;
+  --popover-foreground: #e6ecf7;
+  --primary: #e6ecf7;
+  --primary-foreground: #12100e;
+  --secondary: #26231f;
+  --secondary-foreground: #e6ecf7;
+  --muted: #26231f;
+  --muted-foreground: #a79d91;
+  --accent: #26231f;
+  --accent-foreground: #e6ecf7;
+  --signal: #4d98e2;
+  --signal-foreground: #06122a;
+  --destructive: #e5605b;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #4d98e2;
+  --grid: transparent;
+  /* VS Code "Dark+" syntax colours */
+  --tok-keyword: #569cd6;
+  --tok-control: #c586c0;
+  --tok-function: #dcdcaa;
+  --tok-variable: #9cdcfe;
+  --tok-string: #ce9178;
+  --tok-number: #b5cea8;
+  --tok-type: #4ec9b0;
+  --tok-punct: #ffd700;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* left-right jiggle; the orbit logos wait for it (see StackOrbit --d) */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15%,
+  45%,
+  75% {
+    transform: translateX(-6px) rotate(-4deg);
+  }
+  30%,
+  60%,
+  90% {
+    transform: translateX(6px) rotate(4deg);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  ::selection {
+    @apply bg-signal text-signal-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
+
+/* theme goo (components/theme-toggle.tsx): each element recolours when the goo front reaches it (--goo-delay) */
+html.theme-goo *,
+html.theme-goo *::before,
+html.theme-goo *::after {
+  transition-property: color, background-color, border-color, outline-color, fill, stroke, box-shadow,
+    text-decoration-color !important;
+  transition-duration: 150ms !important;
+  transition-timing-function: ease-out !important;
+  transition-delay: var(--goo-delay, 0ms) !important;
+}
+/* big panels keep their old background pinned; a .goo-fill layer with the new one grows with the goo */
+html.theme-goo .goo-panel {
+  isolation: isolate;
+  transition-property: color, border-color, outline-color, box-shadow !important;
+}
+html.theme-goo .goo-fill {
+  transition: none !important;
+}
+/* the goo layer paints the new background; the body swaps underneath once it's fully covered */
+html.theme-goo body {
+  transition: background-color 0s linear var(--goo-end) !important;
 }

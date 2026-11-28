@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Lets phones/other PCs on the LAN load dev assets.
+  allowedDevOrigins: ["192.168.1.12"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
