@@ -3,7 +3,7 @@
 export const profile = {
   name: "Prince Nagac",
   role: "Full-stack Developer",
-  location: "Philippines",
+  location: "Canada | Philippines",
   status: "Open for freelance & full-time",
   email: "princenagac12@gmail.com",
   year: "2026",
