@@ -19,7 +19,7 @@ const pageIcons: Record<string, LucideIcon> = {
 export function RailNav({ header }: { header: React.ReactNode }) {
   const pathname = usePathname()
   return (
-    <nav className="mt-6 hidden lg:block">
+    <nav className="mt-6">
       {header}
       <ul className="mt-1 space-y-0.5">
         {nav.map((item) => {

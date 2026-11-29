@@ -208,6 +208,7 @@ export const projectOrder = [
   "gusaction",
   "avenova",
   "hris",
+  "game-calculator",
   "narva",
   "pcis",
   "bfp-fic",
@@ -297,6 +298,7 @@ export const archive: ArchiveProject[] = [
     href: "https://gusaction.vercel.app",
   },
   { slug: "hris", title: "HRIS", kind: "Coming soon", summary: "Details coming soon." },
+  { slug: "game-calculator", title: "Game Calculator", kind: "Coming soon", summary: "Details coming soon." },
   {
     slug: "laravel-task-list",
     title: "Task List App",

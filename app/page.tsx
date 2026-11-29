@@ -4,6 +4,7 @@ import Link from "next/link"
 import { HeroHeadline } from "@/components/hero-headline"
 import { ParticleMorph } from "@/components/particle-morph"
 import { Pipeline } from "@/components/pipeline"
+import { LinkIcon } from "@/components/rail"
 import { StackChips, StackOrbit } from "@/components/stack-chips"
 import { TileIcon } from "@/components/tile-icon"
 import { buttonVariants } from "@/components/ui/button"
@@ -56,12 +57,30 @@ function Overview() {
           />
           <p className="mt-4 font-heading text-xl font-bold sm:text-2xl">{profile.title}</p>
           <p className="mt-4 max-w-2xl text-muted-foreground">{profile.intro}</p>
-          <a
-            href={`mailto:${profile.email}`}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            <Message size={18} /> Let&apos;s talk
-          </a>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              <Message size={18} /> Let&apos;s talk
+            </a>
+            {/* sidebar links move here below lg; "#" placeholders stay out until they're real */}
+            {[...profile.links, { label: "Email", href: `mailto:${profile.email}` }]
+              .filter((l) => l.href !== "#")
+              .map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  aria-label={l.label}
+                  title={l.label}
+                  // only web links open a new tab; mailto would leave a blank one
+                  {...(l.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+                  className="grid size-11 place-items-center rounded-full border bg-card transition-colors hover:border-signal lg:hidden"
+                >
+                  <LinkIcon label={l.label} />
+                </a>
+              ))}
+          </div>
         </div>
         <ParticleMorph className="mx-auto size-64 lg:size-72" />
       </div>
@@ -107,7 +126,7 @@ function Overview() {
               <li key={p.slug} className="flex items-center gap-3 rounded-xl border bg-background px-3 py-2.5">
                 <FileCode2 className="size-4 shrink-0 text-signal" />
                 <span className="truncate font-mono text-sm font-semibold">{p.file}</span>
-                <span className="truncate text-sm text-muted-foreground">{p.title}</span>
+                <span className="hidden truncate text-sm text-muted-foreground sm:inline">{p.title}</span>
                 <span className="ml-auto shrink-0 font-mono text-[11px] text-muted-foreground">
                   {p.kind} · {p.year}
                 </span>

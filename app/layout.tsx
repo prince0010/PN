@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* Rail lives here so it stays mounted while routes swap the main content */}
           <div className="relative z-10 lg:grid lg:grid-cols-[290px_1fr]">
             <Rail />
-            <main id="top" className="mx-auto w-full max-w-6xl min-w-0 space-y-24 px-4 py-6 pb-12 sm:px-8 lg:py-8">
+            <main id="top" className="mx-auto w-full max-w-6xl min-w-0 space-y-24 overflow-x-clip px-4 py-6 pb-12 sm:px-8 lg:py-8">
               {children}
               <footer className="flex flex-wrap justify-between gap-2 font-mono text-xs text-muted-foreground">
                 <span>

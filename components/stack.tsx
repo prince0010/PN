@@ -52,7 +52,8 @@ function Orbit({ rings, big }: { rings: Ring[]; big?: boolean }) {
               <span
                 key={item}
                 className="group/badge absolute -translate-x-1/2 -translate-y-1/2"
-                style={{ left: `${50 + 50 * Math.cos(a)}%`, top: `${50 + 50 * Math.sin(a)}%` }}
+                // toFixed: server and browser round long floats differently, which breaks hydration
+                style={{ left: `${(50 + 50 * Math.cos(a)).toFixed(3)}%`, top: `${(50 + 50 * Math.sin(a)).toFixed(3)}%` }}
               >
                 <span
                   className={cn("relative block animate-orbit", pausable)}
