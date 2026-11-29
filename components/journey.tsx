@@ -1,28 +1,11 @@
 import { ArrowUpRight } from "lucide-react"
 import { Kicker } from "@/components/kicker"
 import { ScreenshotPreview } from "@/components/screenshot-preview"
-import { certs, isCurrent, journeyStops, type Role } from "@/lib/data"
+import { certs, isCurrent, journey } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
-function RoleEntry({ role }: { role: Role }) {
-  return (
-    <div className="py-4 first:pt-0 last:pb-0">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-signal/10 px-2.5 py-0.5 font-mono text-[11px] text-signal">{role.period}</span>
-        {isCurrent(role) && (
-          <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
-            current
-          </span>
-        )}
-      </div>
-      <h3 className="mt-3 font-heading text-xl leading-tight font-extrabold">{role.title}</h3>
-      <p className="mt-2 text-sm text-muted-foreground">{role.detail}</p>
-    </div>
-  )
-}
-
 // Order-tracking style timeline: one line down the middle (left edge on mobile), a dot per stop,
-// cards alternating sides with a short connector into their dot. The current stop pulses.
+// cards alternating sides with a short connector into their dot. The current role pulses.
 function Timeline() {
   return (
     <ol className="relative">
@@ -30,12 +13,12 @@ function Timeline() {
         aria-hidden
         className="absolute top-2 bottom-2 left-4 w-0.5 -translate-x-1/2 rounded-full bg-gradient-to-b from-signal via-signal/40 to-border md:left-1/2"
       />
-      {journeyStops.map((s, i) => {
+      {journey.map((j, i) => {
         const left = i % 2 === 0
-        const now = s.roles.some(isCurrent)
+        const now = isCurrent(j)
         return (
           <li
-            key={`${s.place}-${s.roles[0].title}`}
+            key={`${j.title}-${j.place}`}
             className={cn("relative pb-8 pl-12 last:pb-0 md:w-1/2 md:pl-0", left ? "md:pr-12" : "md:ml-auto md:pl-12")}
           >
             {/* connector from the line to the card */}
@@ -58,12 +41,19 @@ function Timeline() {
             </span>
 
             <div className="rounded-2xl border bg-card p-5 transition-shadow hover:shadow-lift">
-              <p className="mb-3 text-sm font-semibold text-muted-foreground">{s.place}</p>
-              <div className="divide-y">
-                {s.roles.map((r) => (
-                  <RoleEntry key={r.title} role={r} />
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-signal/10 px-2.5 py-0.5 font-mono text-[11px] text-signal">
+                  {j.period}
+                </span>
+                {now && (
+                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                    current
+                  </span>
+                )}
               </div>
+              <h3 className="mt-3 font-heading text-xl leading-tight font-extrabold">{j.title}</h3>
+              <p className="mt-1 text-sm font-semibold text-muted-foreground">{j.place}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{j.detail}</p>
             </div>
           </li>
         )

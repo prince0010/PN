@@ -9,7 +9,7 @@ import { LinkIcon } from "@/components/rail"
 import { StackChips, StackOrbit } from "@/components/stack-chips"
 import { TileIcon } from "@/components/tile-icon"
 import { buttonVariants } from "@/components/ui/button"
-import { isCurrent, journeyStops, links, profile, projects, stackGroups } from "@/lib/data"
+import { isCurrent, journey, links, profile, projects, stackGroups } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
 function Tile({ className, href, children }: { className?: string; href: string; children: React.ReactNode }) {
@@ -142,21 +142,21 @@ function Overview() {
 
         <Tile href="/journey">
           <TileHead icon={MapIcon} title="Journey" desc="Where I've worked and studied." />
-          {/* mini tracker: line through every stop, current one filled; roles at one place share a dot */}
+          {/* mini tracker: line through every stop, current one filled */}
           <ol className="relative space-y-3">
             <span aria-hidden className="absolute top-1.5 bottom-1.5 left-[5px] w-0.5 rounded-full bg-border" />
-            {journeyStops.map((s) => (
-              <li key={`${s.place}-${s.roles[0].title}`} className="relative pl-5">
+            {journey.map((j) => (
+              <li key={`${j.title}-${j.place}`} className="relative pl-5">
                 <span
                   aria-hidden
                   className={cn(
                     "absolute top-1 left-0 size-3 rounded-full border-2 border-signal bg-card",
-                    s.roles.some(isCurrent) && "bg-signal"
+                    isCurrent(j) && "bg-signal"
                   )}
                 />
-                <p className="truncate text-sm leading-tight font-semibold">{s.roles.map((r) => r.title).join(" · ")}</p>
+                <p className="truncate text-sm leading-tight font-semibold">{j.title}</p>
                 <p className="truncate font-mono text-[11px] text-muted-foreground">
-                  {s.place} · {s.roles[0].period}
+                  {j.place} · {j.period}
                 </p>
               </li>
             ))}
@@ -176,8 +176,9 @@ function Contact() {
       className="relative scroll-mt-8 overflow-hidden rounded-2xl bg-primary p-8 text-primary-foreground md:p-12"
     >
       <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-signal/30 blur-3xl" />
-      <p className="font-mono text-xs tracking-widest uppercase opacity-60">
-        <span className="text-signal">{"//"}</span> Contact
+      <p className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase opacity-60">
+        <span aria-hidden className="h-0.5 w-6 rounded-full bg-signal" />
+        Contact
       </p>
       <h2 className="mt-4 max-w-2xl font-heading text-[clamp(2rem,5vw,3.75rem)] leading-[0.95] font-extrabold tracking-[-0.03em]">
         Got something to build? <span className="text-signal">Let&apos;s talk.</span>

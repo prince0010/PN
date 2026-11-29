@@ -389,15 +389,9 @@ export const archive: ArchiveProject[] = [
 export const journey = [
   {
     period: "Oct 2024 — Now",
-    title: "In-house Developer",
-    place: "C-One Steel Corporation",
-    detail: "Builds and maintains the company's internal systems.",
-  },
-  {
-    period: "Oct 2024 — Now",
     title: "Network and Technology Services Engineer",
     place: "C-One Steel Corporation",
-    detail: "Full-time, on-site in Cagayan de Oro. TypeScript, parsing and more.",
+    detail: "Full-time, on-site in Cagayan de Oro. Also the company's in-house developer: TypeScript, parsing and more.",
   },
   {
     period: "Oct 2023 — Feb 2024",
@@ -425,17 +419,7 @@ export const journey = [
   },
 ]
 
-export type Role = (typeof journey)[number]
-
-export const isCurrent = (r: Role) => r.period.includes("Now")
-
-// Consecutive roles at the same place share one stop, LinkedIn style.
-export const journeyStops = journey.reduce<{ place: string; roles: Role[] }[]>((acc, r) => {
-  const last = acc.at(-1)
-  if (last?.place === r.place) last.roles.push(r)
-  else acc.push({ place: r.place, roles: [r] })
-  return acc
-}, [])
+export const isCurrent = (j: (typeof journey)[number]) => j.period.includes("Now")
 
 // Licenses & certifications from LinkedIn; images in public/certs.
 export const certs = [
