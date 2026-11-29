@@ -60,7 +60,7 @@ export function ParticleMorph({ className }: { className?: string }) {
 
     async function start() {
       const THREE = await import("three/webgpu")
-      const { attribute, cos, float, mix, positionLocal, sin, smoothstep, time, uniform, uv, vec3 } = await import(
+      const { attribute, cos, float, mix, positionGeometry, positionLocal, sin, smoothstep, time, uniform, vec3 } = await import(
         "three/tsl"
       )
       if (cancelled || !canvas) return
@@ -120,8 +120,8 @@ export function ParticleMorph({ className }: { className?: string }) {
       const plane = new THREE.PlaneGeometry(1, 1)
       const geometry = new THREE.InstancedBufferGeometry()
       geometry.setIndex(plane.index)
+      // no uv attribute: WebGPU guarantees only 8 vertex buffers and this geometry already uses 8
       geometry.setAttribute("position", plane.getAttribute("position"))
-      geometry.setAttribute("uv", plane.getAttribute("uv"))
       geometry.instanceCount = n
       geometry.setAttribute("logoPos", new THREE.InstancedBufferAttribute(logoPos, 3))
       geometry.setAttribute("globePos", new THREE.InstancedBufferAttribute(globePos, 3))
@@ -148,7 +148,7 @@ export function ParticleMorph({ className }: { className?: string }) {
       material.positionNode = positionLocal
         .mul(0.022)
         .add(mix(attribute("logoPos", "vec3"), spun.add(drift), globe))
-      material.opacityNode = float(1).sub(smoothstep(0.35, 0.5, uv().sub(0.5).length()))
+      material.opacityNode = float(1).sub(smoothstep(0.35, 0.5, positionGeometry.xy.length()))
       scene.add(new THREE.Mesh(geometry, material))
 
       const resize = () => {
