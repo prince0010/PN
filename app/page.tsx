@@ -3,12 +3,13 @@ import { Cube, Emoji, Folder, Laptop, Mail, Map as MapIcon, Message, type Jiggic
 import Link from "next/link"
 import { HeroHeadline } from "@/components/hero-headline"
 import { ParticleMorph } from "@/components/particle-morph"
+import { ChipList, ExperiencePill } from "@/components/pills"
 import { Pipeline } from "@/components/pipeline"
 import { LinkIcon } from "@/components/rail"
 import { StackChips, StackOrbit } from "@/components/stack-chips"
 import { TileIcon } from "@/components/tile-icon"
 import { buttonVariants } from "@/components/ui/button"
-import { journey, profile, projects, stackGroups } from "@/lib/data"
+import { isCurrent, journeyStops, links, profile, projects, stackGroups } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
 function Tile({ className, href, children }: { className?: string; href: string; children: React.ReactNode }) {
@@ -16,7 +17,7 @@ function Tile({ className, href, children }: { className?: string; href: string;
     <Link
       href={href}
       className={cn(
-        "group flex min-w-0 flex-col gap-4 rounded-2xl border bg-card p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgb(0_0_0/0.35)]",
+        "group flex min-w-0 flex-col gap-4 rounded-2xl border bg-card p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lift",
         className
       )}
     >
@@ -46,10 +47,7 @@ function Overview() {
     <section className="space-y-6 pt-2 lg:pt-6">
       <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
         <div>
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-sm font-semibold">
-            <span className="size-2 rounded-full bg-signal" />
-            {profile.experience}
-          </p>
+          <ExperiencePill className="mb-5" />
           <HeroHeadline
             handoff
             lines={profile.headline}
@@ -65,7 +63,7 @@ function Overview() {
               <Message size={18} /> Let&apos;s talk
             </a>
             {/* sidebar links move here below lg; "#" placeholders stay out until they're real */}
-            {[...profile.links, { label: "Email", href: `mailto:${profile.email}` }]
+            {links
               .filter((l) => l.href !== "#")
               .map((l) => (
                 <a
@@ -99,13 +97,7 @@ function Overview() {
           <p className="text-sm leading-relaxed">
             {profile.about[0]} <span className="font-semibold text-signal">Read more →</span>
           </p>
-          <ul className="flex flex-wrap gap-1.5">
-            {profile.focus.map((f) => (
-              <li key={f} className="rounded-full border bg-background px-3 py-1 text-xs font-semibold">
-                {f}
-              </li>
-            ))}
-          </ul>
+          <ChipList items={profile.focus} chip="text-xs" />
         </Tile>
 
         <Tile href="/stack" className="items-center text-center">
@@ -150,21 +142,21 @@ function Overview() {
 
         <Tile href="/journey">
           <TileHead icon={MapIcon} title="Journey" desc="Where I've worked and studied." />
-          {/* mini tracker: line through every stop, newest (filled) on top */}
+          {/* mini tracker: line through every stop, current one filled; roles at one place share a dot */}
           <ol className="relative space-y-3">
             <span aria-hidden className="absolute top-1.5 bottom-1.5 left-[5px] w-0.5 rounded-full bg-border" />
-            {journey.map((j, i) => (
-              <li key={`${j.title}-${j.place}`} className="relative pl-5">
+            {journeyStops.map((s) => (
+              <li key={`${s.place}-${s.roles[0].title}`} className="relative pl-5">
                 <span
                   aria-hidden
                   className={cn(
                     "absolute top-1 left-0 size-3 rounded-full border-2 border-signal bg-card",
-                    i === 0 && "bg-signal"
+                    s.roles.some(isCurrent) && "bg-signal"
                   )}
                 />
-                <p className="truncate text-sm leading-tight font-semibold">{j.title}</p>
+                <p className="truncate text-sm leading-tight font-semibold">{s.roles.map((r) => r.title).join(" · ")}</p>
                 <p className="truncate font-mono text-[11px] text-muted-foreground">
-                  {j.place} · {j.period}
+                  {s.place} · {s.roles[0].period}
                 </p>
               </li>
             ))}

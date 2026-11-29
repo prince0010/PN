@@ -17,7 +17,7 @@ export const profile = {
   about: [
     "I'm Prince Nagac, a full stack and mobile developer based in Cagayan de Oro City, Philippines. I specialize in building fast, accessible and responsive web and mobile apps with React and React Native, backed by clean, well-typed APIs.",
     "I started out freelancing, designing websites and interfaces and turning those designs into fully working products for clients. Much of what I know I taught myself by shipping real projects alongside my IT degree at Liceo de Cagayan University.",
-    "Since then I've delivered personal projects and commissions ranging from a chess learning platform to the inventory, enrollment and point-of-sale systems that keep a business running. Since 2024 I've also worked as a Network and Technology Services Engineer at C-One Steel Corporation.",
+    "Since then I've delivered personal projects and commissions ranging from a chess learning platform to the inventory, enrollment and point-of-sale systems that keep a business running. Since 2024 I've also worked at C-One Steel Corporation as an in-house developer and Network and Technology Services Engineer.",
     "I care about features that work the way people need them to, logic that holds up with real data, code that's easy to maintain, and picking the right stack for each project, and I keep sharpening my skills with every build.",
   ],
   focus: ["React & React Native", "UI/UX Design", "Responsive Design", "API Integration"],
@@ -29,6 +29,9 @@ export const profile = {
     { label: "Resume", href: "#" },
   ],
 }
+
+// Profile links plus email: the sidebar list and the home hero buttons. "#" marks a link that isn't live yet.
+export const links = [...profile.links, { label: "Email", href: `mailto:${profile.email}` }]
 
 // Sidebar pages. Paths are absolute so they work from any route.
 export const nav = [
@@ -386,6 +389,12 @@ export const archive: ArchiveProject[] = [
 export const journey = [
   {
     period: "Oct 2024 — Now",
+    title: "In-house Developer",
+    place: "C-One Steel Corporation",
+    detail: "Builds and maintains the company's internal systems.",
+  },
+  {
+    period: "Oct 2024 — Now",
     title: "Network and Technology Services Engineer",
     place: "C-One Steel Corporation",
     detail: "Full-time, on-site in Cagayan de Oro. TypeScript, parsing and more.",
@@ -415,6 +424,18 @@ export const journey = [
     detail: "SBO Officer (Secretary). PHP, Laravel and more.",
   },
 ]
+
+export type Role = (typeof journey)[number]
+
+export const isCurrent = (r: Role) => r.period.includes("Now")
+
+// Consecutive roles at the same place share one stop, LinkedIn style.
+export const journeyStops = journey.reduce<{ place: string; roles: Role[] }[]>((acc, r) => {
+  const last = acc.at(-1)
+  if (last?.place === r.place) last.roles.push(r)
+  else acc.push({ place: r.place, roles: [r] })
+  return acc
+}, [])
 
 // Licenses & certifications from LinkedIn; images in public/certs.
 export const certs = [

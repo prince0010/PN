@@ -38,6 +38,8 @@
   --animate-marquee: marquee 40s linear infinite;
   --animate-orbit: orbit 24s linear infinite;
   --animate-shake: shake 0.5s ease-in-out both;
+  /* card hover lift, shared by home tiles, project cards and journey cards */
+  --shadow-lift: 0 20px 40px -24px rgb(0 0 0 / 0.35);
 }
 
 /* Navy ink on warm cream paper, one deep-blue signal. */

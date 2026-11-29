@@ -4,6 +4,7 @@ import { FileCode2 } from "lucide-react"
 import { animate, AnimatePresence, motion, type Variants } from "motion/react"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
+import { WindowDots } from "@/components/window-dots"
 import { projects, type Project } from "@/lib/data"
 
 const W = 300
@@ -103,9 +104,7 @@ export function ProjectMenu() {
             variants={item}
             className="flex items-center gap-1.5 border-b bg-muted/60 px-3 py-2 font-mono text-xs text-muted-foreground"
           >
-            <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="size-2.5 rounded-full bg-[#febc2e]" />
-            <span className="size-2.5 rounded-full bg-[#28c840]" />
+            <WindowDots />
             <span className="ml-2">~/projects</span>
             <span className="ml-auto">{open.project.year}</span>
           </motion.div>

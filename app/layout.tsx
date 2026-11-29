@@ -34,7 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <footer className="flex flex-wrap justify-between gap-2 font-mono text-xs text-muted-foreground">
                 <span>
                   © {profile.year} {profile.name}
-                </span>              </footer>
+                </span>
+              </footer>
             </main>
           </div>
           <ProjectMenu />

@@ -6,7 +6,8 @@ import { Logo } from "@/components/logo"
 import { RailNav } from "@/components/rail-nav"
 import { StackIcon } from "@/components/stack-chips"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { profile } from "@/lib/data"
+import { WindowDots } from "@/components/window-dots"
+import { links, profile } from "@/lib/data"
 import { cn, treeRow } from "@/lib/utils"
 
 function SectionHeader({ children }: { children: React.ReactNode }) {
@@ -25,7 +26,6 @@ export function LinkIcon({ label }: { label: string }) {
 // Below lg it collapses to a sticky top bar; the sidebar button drops the rest down as a panel.
 export function Rail() {
   const [open, setOpen] = useState(false)
-  const links = [...profile.links, { label: "Email", href: `mailto:${profile.email}` }]
 
   useEffect(() => {
     if (!open) return
@@ -37,9 +37,7 @@ export function Rail() {
   return (
     <aside className="sticky top-0 z-40 flex flex-col border-b bg-card lg:h-svh lg:border-r lg:border-b-0">
       <div className="flex items-center gap-2 px-4 py-3">
-        <span className="size-3 rounded-full bg-[#ff5f57]" />
-        <span className="size-3 rounded-full bg-[#febc2e]" />
-        <span className="size-3 rounded-full bg-[#28c840]" />
+        <WindowDots className="size-3" />
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}

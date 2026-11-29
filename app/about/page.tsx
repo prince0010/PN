@@ -1,20 +1,15 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { ChipList, ExperiencePill } from "@/components/pills"
 import { profile } from "@/lib/data"
 
 export const metadata: Metadata = { title: `About — ${profile.name}` }
 
 function Chips({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="rounded-2xl border bg-card p-5">
+    <div className="space-y-3 rounded-2xl border bg-card p-5">
       <h2 className="text-sm font-semibold text-muted-foreground">{title}</h2>
-      <ul className="mt-3 flex flex-wrap gap-1.5">
-        {items.map((i) => (
-          <li key={i} className="rounded-full border bg-background px-3 py-1 text-sm font-semibold">
-            {i}
-          </li>
-        ))}
-      </ul>
+      <ChipList items={items} />
     </div>
   )
 }
@@ -25,10 +20,7 @@ export default function AboutPage() {
       {/* photo sits beside the heading and text, top-aligned with the badge */}
       <div className="grid items-start gap-8 lg:grid-cols-[1.6fr_1fr]">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-sm font-semibold">
-            <span className="size-2 rounded-full bg-signal" />
-            {profile.experience}
-          </p>
+          <ExperiencePill />
           <h1 className="mt-5 font-heading text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-extrabold tracking-[-0.035em]">
             About me
           </h1>
