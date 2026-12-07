@@ -51,7 +51,8 @@ function Orbit({ rings, big }: { rings: Ring[]; big?: boolean }) {
             return (
               <span
                 key={item}
-                className="group/badge absolute -translate-x-1/2 -translate-y-1/2"
+                // lift the hovered badge: siblings later in the ring would otherwise paint over its card
+                className="group/badge absolute -translate-x-1/2 -translate-y-1/2 hover:z-20 focus-within:z-20"
                 // toFixed: server and browser round long floats differently, which breaks hydration
                 style={{ left: `${(50 + 50 * Math.cos(a)).toFixed(3)}%`, top: `${(50 + 50 * Math.sin(a)).toFixed(3)}%` }}
               >

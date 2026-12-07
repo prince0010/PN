@@ -4,7 +4,6 @@ import { Box, Brush, Code2, KeyRound, Radio, Sparkles, type LucideIcon } from "l
 import { motion, useReducedMotion } from "motion/react"
 import {
   siApollographql,
-  siClaude,
   siDocker,
   siExpo,
   siGithub,
@@ -52,7 +51,6 @@ const ICONS: Record<string, SimpleIcon | LucideIcon> = {
   Zod: siZod,
   Zustand: Box,
   "VS Code": Code2,
-  "Claude Code": siClaude,
   GitHub: siGithub,
   Docker: siDocker,
   Kubernetes: siKubernetes,

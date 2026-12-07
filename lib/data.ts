@@ -61,7 +61,7 @@ export const stack = [
 ]
 
 // Tools & services I've worked with.
-export const tools = ["VS Code", "Claude Code", "GitHub", "Docker", "Kubernetes", "Vercel", "Expo EAS", "Mapbox", "MongoDB Atlas", "Ably"]
+export const tools = ["VS Code", "GitHub", "Docker", "Kubernetes", "Vercel", "Expo EAS", "Mapbox", "MongoDB Atlas", "Ably"]
 
 export const stackGroups = [
   { title: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "TanStack"] },
@@ -87,7 +87,6 @@ export const techInfo: Record<string, string> = {
   Skia: "2D graphics engine for custom drawing in React Native.",
   Mapbox: "Customizable maps, geocoding and navigation APIs.",
   "VS Code": "Code editor with extensions, debugging and Git built in.",
-  "Claude Code": "Anthropic's AI coding agent for the terminal and editor.",
   GitHub: "Hosting for Git repositories, pull requests and CI.",
   Docker: "Packages apps and their dependencies into portable containers.",
   Kubernetes: "Orchestrates containers: deploys, scales and heals them across a cluster.",
