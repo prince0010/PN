@@ -61,7 +61,7 @@ export const stack = [
 ]
 
 // Tools & services I've worked with.
-export const tools = ["VS Code", "Claude Code", "GitHub", "Vercel", "Expo EAS", "Mapbox", "MongoDB Atlas", "Ably"]
+export const tools = ["VS Code", "Claude Code", "GitHub", "Docker", "Kubernetes", "Vercel", "Expo EAS", "Mapbox", "MongoDB Atlas", "Ably"]
 
 export const stackGroups = [
   { title: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "TanStack"] },
@@ -89,6 +89,8 @@ export const techInfo: Record<string, string> = {
   "VS Code": "Code editor with extensions, debugging and Git built in.",
   "Claude Code": "Anthropic's AI coding agent for the terminal and editor.",
   GitHub: "Hosting for Git repositories, pull requests and CI.",
+  Docker: "Packages apps and their dependencies into portable containers.",
+  Kubernetes: "Orchestrates containers: deploys, scales and heals them across a cluster.",
   Vercel: "Cloud platform for deploying frontends and Next.js apps.",
   "Expo EAS": "Expo's cloud service for building and shipping app binaries and updates.",
   "MongoDB Atlas": "Fully managed MongoDB in the cloud.",
@@ -212,6 +214,7 @@ export const projectOrder = [
   "avenova",
   "hris",
   "game-calculator",
+  "badminton-events",
   "narva",
   "pcis",
   "bfp-fic",
@@ -302,6 +305,12 @@ export const archive: ArchiveProject[] = [
   },
   { slug: "hris", title: "HRIS", kind: "Coming soon", summary: "Details coming soon." },
   { slug: "game-calculator", title: "Game Calculator", kind: "Coming soon", summary: "Details coming soon." },
+  {
+    slug: "badminton-events",
+    title: "Badminton Events Platform & Company Website",
+    kind: "Coming soon",
+    summary: "Details coming soon.",
+  },
   {
     slug: "laravel-task-list",
     title: "Task List App",
