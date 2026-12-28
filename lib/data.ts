@@ -326,10 +326,10 @@ export const archive: ArchiveProject[] = [
       "Splits court time and shuttlecocks between the players of each game, then rounds each player's total up to the next ₱5",
       "Sponsors: one player can pay another player's share of a game",
       "Players in an unfinished game cannot be picked for another one",
-      "Shared ledger: the server checks every change, and other open phones pick it up within about 15 seconds",
+      "Live updates: the server checks every change and open phones show it right away, or within about 15 seconds when the live connection drops",
       "Sign-in with admin and player roles",
     ],
-    stack: ["React Native", "TypeScript", "NativeWind", "PostgreSQL", "Neon Functions", "Neon Auth"],
+    stack: ["React Native", "TypeScript", "NativeWind", "PostgreSQL", "Neon Functions", "Neon Realtime", "Neon Auth"],
     href: "https://github.com/prince0010/new_game_calculator_2026",
   },
   {
