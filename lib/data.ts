@@ -15,7 +15,7 @@ export const profile = {
     "I build web and mobile apps end to end: typed APIs, fast interfaces, and solid back ends that keep them running.",
   // About page; the home card shows the first paragraph only
   about: [
-    "I'm Prince Nagac, a full stack and mobile developer based in Cagayan de Oro City, Philippines. I specialize in building fast, accessible and responsive web and mobile apps with React and React Native, backed by clean, well-typed APIs.",
+    "I'm Prince Nagac, a full stack and mobile developer based in Cagayan de Oro City, Philippines, and Sherbrooke, Quebec, Canada. I specialize in building fast, accessible and responsive web and mobile apps with React and React Native, backed by clean, well-typed APIs.",
     "I started out freelancing, designing websites and interfaces and turning those designs into fully working products for clients. Much of what I know I taught myself by shipping real projects alongside my IT degree at Liceo de Cagayan University.",
     "Since then I've delivered personal projects and commissions ranging from a chess learning platform to the inventory, enrollment and point-of-sale systems that keep a business running. Since 2024 I've also worked at C-One Steel Corporation as an in-house developer and Network and Technology Services Engineer.",
     "I care about features that work the way people need them to, logic that holds up with real data, code that's easy to maintain, and picking the right stack for each project, and I keep sharpening my skills with every build.",
