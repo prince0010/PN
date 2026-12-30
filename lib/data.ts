@@ -9,7 +9,7 @@ export const profile = {
   year: "2026",
   // full name split over two lines so it never wraps differently in the intro and on the page
   headline: ["Prince Drethluis", "Guilerey O. Nagac"],
-  title: "Full Stack Software Developer / Mobile Developer",
+  title: "Full-Stack Engineer・Mobile Developer・Agentic Coding",
   experience: "6+ years building",
   intro:
     "I build web and mobile apps end to end: typed APIs, fast interfaces, and solid back ends that keep them running.",
