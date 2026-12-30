@@ -26,7 +26,7 @@ export const profile = {
   links: [
     { label: "GitHub", href: "https://github.com/prince0010" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/princenagac/" },
-    { label: "Resume", href: "#" },
+    { label: "Resume", href: "/prince-nagac-resume.docx" },
   ],
 }
 
