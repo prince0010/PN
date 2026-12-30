@@ -368,6 +368,7 @@ export const archive: ArchiveProject[] = [
     phones: ["/projects/short-haul/store-v3/boarding-pass.jpg", "/projects/short-haul/store-v3/photos.jpg"],
     images: [
       "/projects/short-haul/store-v3/boarding-pass.jpg",
+      "/projects/short-haul/store-v3/from-and-to.jpg",
       "/projects/short-haul/store-v3/arrivals.jpg",
       "/projects/short-haul/store-v3/stamps.jpg",
       "/projects/short-haul/store-v3/gallery.jpg",
@@ -377,6 +378,7 @@ export const archive: ArchiveProject[] = [
       "/projects/short-haul/store-v3/passport.jpg",
     ],
     points: [
+      "From and To: the app fills in where you started, so picking where you landed logs the trip",
       "Arrivals board brings memories back after a day, a week, a month, 4 months and a year",
       "Each trip keeps its photos, passengers and a ten-second sound recording",
       "Street map with a memory at every place, plus a routes view drawn around home",
